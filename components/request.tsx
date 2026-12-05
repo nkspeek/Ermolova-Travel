@@ -1,0 +1,3 @@
+import { RequestForm } from "./request-form";
+import type { Offer } from "@/lib/content";
+export function RequestSection({service="trip",destination}:{service?:Offer|"trip";destination?:string}){const tour=["trip","package-tours","custom-tours"].includes(service);return <section className="request" id="request"><div className="section request-inner"><div><p className="eyebrow">{tour?"Индивидуальный подбор":"Заявка на сопровождение"}</p><h2>{tour?<>Расскажите нам о путешествии <em>вашей мечты</em></>:"Обсудим вашу задачу"}</h2><p>{tour?"Мы подберём подходящие варианты с учётом ваших пожеланий и бюджета.":"Менеджер уточнит детали и расскажет об условиях сопровождения."}</p></div><RequestForm service={service} tour={tour} destination={destination}/></div></section>}

@@ -8,4 +8,10 @@ const config: NextConfig = {
   {key:"Permissions-Policy",value:"camera=(), microphone=(), geolocation=()"}
  ]}];}
 };
-export default config;
+export default process.env.PAGES_BUILD === "1" ? {
+ output: "export",
+ basePath: process.env.NEXT_PUBLIC_BASE_PATH || "",
+ trailingSlash: true,
+ images: { unoptimized: true },
+} satisfies NextConfig : config;
+

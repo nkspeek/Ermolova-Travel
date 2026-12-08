@@ -1,5 +1,5 @@
-:HL["/Ermolova-Travel/_next/static/chunks/2g64-zd91i6b5.css","style"]
+:HL["/Ermolova-Travel/_next/static/chunks/2hx4cx01h2pff.css","style"]
 :HC["/",""]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":{"n":"slug","t":"d","k":"contacts","s":[]},"h":96,"c":"$Q2"}]]
-0:{"b":"Za9rzcEJmMSVLF1p5D_qx","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"VXQb5LvigK0hF9Oi58u8g","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

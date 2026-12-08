@@ -1,16 +1,16 @@
 export const brand = "Ermolova Travel";
 export const instagram = "https://www.instagram.com/ermolova_travel/";
-export const contacts = { telegram: process.env.TELEGRAM_CONTACT_URL, whatsapp: process.env.WHATSAPP_CONTACT_URL, max: process.env.MAX_CONTACT_URL, phone: "", legal: "" };
+export const contacts = { telegram: "https://t.me/ermolova_ekaterina", whatsapp: process.env.WHATSAPP_CONTACT_URL, max: process.env.MAX_CONTACT_URL, phone: "", legal: "" };
 export const offers = {
  "package-tours": { title:"Пакетные туры", text:"Перелёт, проживание и другие составляющие поездки в одном предложении. Сравним актуальные варианты по вашим датам и бюджету.", image:"island", tour:true, details:["Подбор отеля и удобного вылета","Варианты для семей, пар и самостоятельных путешественников","Отдых у моря и поездки по России"] },
  "custom-tours": { title:"Индивидуальные туры", text:"Маршрут в вашем ритме. Обсудим, где вам хочется задержаться, какие места увидеть и какой отдых подходит именно вам.", image:"italy", tour:true, details:["Маршрут под ваши интересы","Свободный темп и выбор формата","Примеры для вдохновения: побережье, горы и города"] },
- passports: { title:"Загранпаспорта", text:"Сопровождение срочного оформления загранпаспорта.", image:"beach", tour:false, details:["Заявленный срок — от 5 рабочих дней. Возможность и сроки уточняет менеджер.","Перечень документов зависит от обстоятельств оформления.","Уточнить стоимость"] },
- visas: { title:"Визовое сопровождение", text:"Поможем подготовить документы и разобраться в процессе оформления визы.", image:"italy", tour:false, details:["Доступность сопровождения зависит от страны.","Документы и сроки уточняет менеджер.","Уточнить стоимость"] },
+ passports: { title:"Загранпаспорта", text:"Сопровождение оформления загранпаспорта.", image:"beach", tour:false, details:["Сроки и стоимость сопровождения уточняются по запросу.","Перечень документов зависит от обстоятельств оформления.","Уточнить стоимость"] },
+ visas: { title:"Визовое сопровождение", text:"Поможем подготовить документы и разобраться в процессе оформления визы.", image:"italy", tour:false, details:["Консультация, подготовка документов и сопровождение подачи. Решение о выдаче визы принимает уполномоченный орган.","Документы и сроки уточняет менеджер.","Уточнить стоимость"] },
  "bank-cards": { title:"Иностранные банковские карты", text:"Содействуем в оформлении карт банков Кыргызстана.", image:"mountains", tour:false, details:["Актуальные условия уточняет менеджер.","Перечень документов и сроки зависят от выбранного варианта.","Уточнить стоимость"] }
 } as const;
 export type Offer = keyof typeof offers;
-export const pages = { about:"О компании и команде", reviews:"Отзывы", contacts:"Контакты", privacy:"Политика конфиденциальности", consent:"Согласие на обработку персональных данных" } as const;
-export const photos: Record<string,string> = {coast:"Город на Амальфитанском побережье", italy:"Побережье Италии", beach:"Пляж в Позитано", island:"Тропический остров", baikal:"Скалистый берег Байкала", mountains:"Природный пейзаж"};
+export const pages = { about:"Об Ermolova Travel", reviews:"Отзывы", contacts:"Контакты", privacy:"Политика конфиденциальности", consent:"Согласие на обработку персональных данных" } as const;
+export const photos: Record<string,string> = {ekaterina:"Екатерина Ермолова", lifestyle:"Отдых в тени пальм", coast:"Город на Амальфитанском побережье", italy:"Побережье Италии", beach:"Пляж в Позитано", island:"Тропический остров", baikal:"Скалистый берег Байкала", mountains:"Природный пейзаж"};
 export const faq = [
  ["Как происходит подбор тура?","Оставьте заявку. Менеджер уточнит пожелания и предложит подходящие варианты."],
  ["Как рассчитывается стоимость?","Стоимость рассчитывается индивидуально с учётом дат, состава путешественников и выбранных услуг."],
@@ -21,5 +21,17 @@ export const faq = [
 ];
 export const team: {name:string; role:string; text:string; photo?:string}[] = [];
 export const reviews: {name:string; text:string; source?:string; photo?:string}[] = [];
-export const founder = { photo:"", text:"Данные об основателе и портрет будут добавлены после согласования." };
+export const reviewSource = "https://www.instagram.com/stories/highlights/17935223189440090/";
+export const founder = {
+ name: "Екатерина Ермолова",
+ photo: "ekaterina",
+ milestones: [["17 лет", "личного опыта путешествий"], ["35+", "посещённых стран"], ["5 000+", "организованных путешествий"]],
+ story: [
+  "Меня зовут Екатерина Ермолова, я основатель Ermolova Travel. Мы с мужем любили открывать новые страны, а я продумывала каждую поездку сама: маршруты, билеты, отели, визы и логистику. Со временем друзья стали обращаться ко мне за помощью.",
+  "После рождения сына я ушла из банковской сферы и посвятила себя туризму. После рождения дочери открыла собственное туристическое агентство.",
+  "Я подбираю путешествия так, как выбрала бы их для своей семьи. Для меня лучшие инвестиции — это впечатления."
+ ]
+};
 
+
+export const sitePage = (slug = "") => new URL(slug ? slug + "/" : "./", process.env.SITE_URL ?? "https://nkspeek.github.io/Ermolova-Travel/").href;

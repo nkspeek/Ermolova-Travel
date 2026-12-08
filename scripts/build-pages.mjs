@@ -18,7 +18,7 @@ const installed = spawnSync(npm, ["ci", "--no-audit", "--no-fund"], {
 if (installed.status !== 0) process.exit(installed.status ?? 1);
 const result = spawnSync(process.execPath, [join(staging, "node_modules/next/dist/bin/next"), "build"], {
   cwd: staging, stdio: "inherit",
-  env: { ...process.env, PAGES_BUILD: "1", NEXT_PUBLIC_PAGES_BUILD: "1" },
+  env: { ...process.env, PAGES_BUILD: "1", NEXT_PUBLIC_PAGES_BUILD: "1", NEXT_PUBLIC_BASE_PATH: process.env.NEXT_PUBLIC_BASE_PATH ?? "/Ermolova-Travel" },
 });
 if (result.status !== 0) process.exit(result.status ?? 1);
 const output = resolve(process.argv[2] ?? "out");

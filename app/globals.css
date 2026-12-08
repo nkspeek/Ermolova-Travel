@@ -11,3 +11,25 @@ html{scroll-behavior:smooth;scroll-padding-top:100px}body{background:var(--paper
 @media(max-width:740px){body:has(.form :focus-within) .header>.button{visibility:hidden}}
 
 @media(max-width:740px){.hero-bottom{bottom:65px}}
+
+:root { --paper: #f8f6f2; --sand: #e8e0d5; }
+.home-hero h1 { font-size: clamp(3rem, 6.7vw, 7rem); max-width: 14ch; text-wrap: balance; }
+.home-hero .secondary { min-height: 44px; }
+.about { scroll-margin-top: 5rem; align-items: center; }
+.about .portrait { aspect-ratio: 4 / 5; padding: 0; border: 0; border-radius: 0; overflow: hidden; }
+.about figcaption { color: var(--muted); font-size: .85rem; padding-top: .7rem; }
+.founder-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: .8rem; margin: 1.5rem 0; }
+.founder-stats div { display: flex; flex-direction: column-reverse; border-top: 1px solid var(--line); padding: .65rem 0; }
+.founder-stats dd { margin: 0; font: clamp(2rem, 4vw, 3.6rem) var(--serif); white-space: nowrap; }
+.founder-stats dt { font-size: .82rem; }
+.services { background: var(--sand); }
+.service-card { background: transparent; border-radius: 0; border-top: 1px solid var(--line); padding-inline: 0; }
+.bank-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin: 2rem 0; }
+.bank-grid article { background: var(--sand); padding: clamp(1rem, 3vw, 2rem); }
+.bank-grid dt { margin-top: .65rem; color: var(--muted); }
+.bank-grid dd { margin: 0; font-weight: 700; }
+.bank-terms > p { max-width: 70ch; margin: 1rem 0; }
+.bank-terms > h3 { margin-top: 2rem; }
+.bank-terms a { text-decoration: underline; }
+.reviews .button { margin-top: 1.25rem; }
+@media (max-width: 740px) { .bank-grid { grid-template-columns: 1fr; } .home-hero h1 { font-size: clamp(2.8rem, 9vw, 4rem); } }

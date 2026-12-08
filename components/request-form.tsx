@@ -41,7 +41,7 @@ export function RequestForm({ service, tour, destination }: {
  const [copyStatus, setCopyStatus] = useState("");
  const { register, control, handleSubmit, setError, clearErrors, formState: { errors, isSubmitting } } = useForm<RequestData>({
   resolver: zodResolver(requestSchema),
-  defaultValues: { service, consent: false, channel: "Telegram", adults: "2", children: "0", destination: destination ?? "" },
+  defaultValues: { service, consent: false, channel: "Telegram", adults: "", children: "", destination: destination ?? "" },
  });
  const channel = useWatch({ control, name: "channel" });
  const childCount = useWatch({ control, name: "children" });
@@ -102,7 +102,10 @@ export function RequestForm({ service, tour, destination }: {
   <div className="trap" aria-hidden="true"><label>Сайт<input tabIndex={-1} autoComplete="off" {...register("website")}/></label></div>
   <div className="form-grid">
    {tour && <>
-    {tourFields.map(([key, label, type]) => field(key, label, type))}
+    {tourFields.map(([key, label, type]) => {
+     const required = key === "destination" || key === "city";
+     return field(key, required ? label : label + " (необязательно)", type, required);
+    })}
     <label className="consent wide"><input type="checkbox" {...register("flexible")}/>Даты гибкие</label>
     {Array.from({ length: Math.min(30, Math.max(0, Math.floor(Number(childCount) || 0))) }, (_, index) => {
      const error = errors.ages?.[index]?.message;

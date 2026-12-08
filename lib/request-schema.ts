@@ -30,7 +30,8 @@ export const requestSchema = z.object({
   issue(["phone"], data.channel === "Telegram" ? "Укажите телефон или Telegram username" : "Для выбранного мессенджера нужен номер телефона");
  }
  if (!isTour(data.service)) return;
- const rules = { destination: required, city: required, dates: required, nights: count(1, 365), adults: count(1, 50), children: count(0, 30), budget: required };
+ const optionalCount = (min: number, max: number) => count(min, max).or(z.literal(""));
+ const rules = { destination: required, city: required, nights: optionalCount(1, 365), adults: optionalCount(1, 50), children: optionalCount(0, 30) };
  for (const [key, rule] of Object.entries(rules)) {
   const result = rule.safeParse(data[key as keyof typeof rules] ?? "");
   if (!result.success) issue([key], result.error.issues[0].message);

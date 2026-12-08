@@ -1,6 +1,7 @@
+import { requestDelivery } from "./request-channels";
 export const brand = "Ermolova Travel";
 export const instagram = "https://www.instagram.com/ermolova_travel/";
-export const contacts = { telegram: "https://t.me/ermolova_ekaterina", whatsapp: process.env.WHATSAPP_CONTACT_URL, max: process.env.MAX_CONTACT_URL, phone: "", legal: "" };
+export const contacts = { telegram: requestDelivery.telegram, whatsapp: process.env.WHATSAPP_CONTACT_URL, max: process.env.MAX_CONTACT_URL, phone: "", legal: "" };
 export const offers = {
  "package-tours": { title:"Пакетные туры", text:"Перелёт, проживание и другие составляющие поездки в одном предложении. Сравним актуальные варианты по вашим датам и бюджету.", image:"island", tour:true, details:["Подбор отеля и удобного вылета","Варианты для семей, пар и самостоятельных путешественников","Отдых у моря и поездки по России"] },
  "custom-tours": { title:"Индивидуальные туры", text:"Маршрут в вашем ритме. Обсудим, где вам хочется задержаться, какие места увидеть и какой отдых подходит именно вам.", image:"italy", tour:true, details:["Маршрут под ваши интересы","Свободный темп и выбор формата","Примеры для вдохновения: побережье, горы и города"] },
@@ -10,7 +11,7 @@ export const offers = {
 } as const;
 export type Offer = keyof typeof offers;
 export const pages = { about:"Об Ermolova Travel", reviews:"Отзывы", contacts:"Контакты", privacy:"Политика конфиденциальности", consent:"Согласие на обработку персональных данных" } as const;
-export const photos: Record<string,string> = {ekaterina:"Екатерина Ермолова", lifestyle:"Отдых в тени пальм", coast:"Город на Амальфитанском побережье", italy:"Побережье Италии", beach:"Пляж в Позитано", island:"Тропический остров", baikal:"Скалистый берег Байкала", mountains:"Природный пейзаж"};
+export const photos: Record<string,string> = {ekaterina:"Екатерина Ермолова", coast:"Город на Амальфитанском побережье", italy:"Побережье Италии", beach:"Пляж в Позитано", island:"Тропический остров", baikal:"Скалистый берег Байкала", mountains:"Природный пейзаж"};
 export const faq = [
  ["Как происходит подбор тура?","Оставьте заявку. Менеджер уточнит пожелания и предложит подходящие варианты."],
  ["Как рассчитывается стоимость?","Стоимость рассчитывается индивидуально с учётом дат, состава путешественников и выбранных услуг."],

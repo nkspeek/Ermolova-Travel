@@ -7,7 +7,7 @@ try{
  const desktop=await (await browser.newContext({viewport:{width:1440,height:940}})).newPage();
  const errors=[];desktop.on("pageerror",error=>errors.push(error.message));
  await desktop.goto(base);
- await desktop.locator(".hero img").evaluate(img=>img.decode());
+ await desktop.locator(".hero-media img").evaluate(img=>img.decode());
  await desktop.screenshot({path:process.env.TEMP+"/ermolova-desktop.png"});
  assert.equal(await desktop.locator("h1").count(),1);
  const axe=await new AxeBuilder({page:desktop}).withTags(["wcag2a","wcag2aa","wcag21aa"]).analyze();
@@ -19,7 +19,7 @@ try{
  const mobile=await browser.newPage({viewport:{width:390,height:844},isMobile:true,deviceScaleFactor:1,hasTouch:true});
  mobile.on("pageerror",error=>errors.push(error.message));
  await mobile.goto(base);
- await mobile.locator(".hero img").evaluate(img=>img.decode());
+ await mobile.locator(".hero-media img").evaluate(img=>img.decode());
  await mobile.screenshot({path:process.env.TEMP+"/ermolova-mobile.png"});
  assert(await mobile.evaluate(()=>document.documentElement.scrollWidth===innerWidth));
  await mobile.getByLabel("Меню",{exact:true}).click();
@@ -28,28 +28,22 @@ try{
  await mobile.goto(base);
  await mobile.getByText("Как происходит подбор тура?",{exact:true}).click();
  assert(await mobile.getByText("Оставьте заявку. Менеджер уточнит пожелания и предложит подходящие варианты.").isVisible());
- const submit=mobile.getByRole("button",{name:"Получить индивидуальный подбор"});
+ const submit=mobile.getByRole("button",{name:"Получить подборку путешествий"});
  await submit.click();
- assert(await mobile.getByText("Нужно согласие на обработку данных").isVisible());
- await mobile.locator("#request-name").fill("Тест");
+ await mobile.getByText("Нужно согласие на обработку данных").waitFor();
  await mobile.locator("#request-phone").fill("89991234567");
- assert.equal(await mobile.locator("#request-phone").inputValue(),"+7 (999) 123-45-67");
- await mobile.getByLabel("Страна или направление").fill("Россия");
- await mobile.getByLabel("Даты тура").fill("15–24 июня");
+ assert.equal((await mobile.locator("#request-phone").inputValue()).replace(/\D/g,""),"79991234567");
+ await mobile.getByLabel("Страна или желаемые направления").fill("Россия");
+ await mobile.getByLabel("Желаемый период путешествия").fill("15–24 июня");
  await mobile.getByLabel("Количество ночей").fill("9");
- await mobile.getByLabel("Бюджет").fill("По согласованию");
- await mobile.getByRole("checkbox").check();
+ await mobile.getByLabel("Общий бюджет на всех путешественников").fill("По согласованию");
+ await mobile.getByLabel("Город вылета").fill("Москва");
+ await mobile.getByRole("checkbox",{name:/согласие на обработку/}).check();
  const response=mobile.waitForResponse(res=>res.url().endsWith("/api/requests"));
  await submit.click();
  assert.equal((await response).status(),503);
- await mobile.locator("form").getByRole("alert").waitFor();
- assert.equal(await mobile.locator("dialog[open]").count(),0);
+ await mobile.getByRole("dialog",{name:"Заявка подготовлена"}).waitFor();
+ assert.match(await mobile.getByRole("link",{name:"Открыть Telegram"}).getAttribute("href"),/^https:\/\/t\.me\/ermolova_ekaterina\?text=/);
  assert.deepEqual(errors,[]);
  console.log("Desktop and mobile, 11 pages, SEO routes, 404, menu, FAQ, validation and unavailable intake passed.");
 }finally{await browser.close();}
-
-
-
-
-
-

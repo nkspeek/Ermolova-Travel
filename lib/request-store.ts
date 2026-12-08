@@ -1,6 +1,6 @@
 import {createCipheriv,createDecipheriv,createHmac,randomBytes,randomUUID} from "node:crypto";
 import {Pool} from "pg";
-import {offers,type Offer} from "./content";
+import {formatRequest} from "./request-message";
 import type {RequestData} from "./request-schema";
 let pool:Pool|undefined;
 function db(){return pool??=new Pool({connectionString:process.env.DATABASE_URL,max:5,connectionTimeoutMillis:3500,statement_timeout:5000});}
@@ -12,9 +12,9 @@ function unpack(content:string):RequestData{const data=Buffer.from(content,"base
 export async function accept(data:RequestData,ip:string|undefined){
  const {website,...fields}=data;
  if(website)throw new Error("Invalid input");
- const normalized={...fields,phone:"+"+fields.phone.replace(/\D/g,"")};
+ const normalized={...fields,phone:fields.phone ? "+"+fields.phone.replace(/\D/g,"") : undefined, telegram:fields.telegram?.replace(/^@/,"").toLowerCase()};
  const duplicate=hmac("duplicate:"+JSON.stringify(normalized));
- const bucket=hmac(ip?"ip:"+ip:"phone:"+normalized.phone);
+ const bucket=hmac(ip?"ip:"+ip:normalized.phone ? "phone:"+normalized.phone : "telegram:"+normalized.telegram);
  const cx=await db().connect();
  try{
   await cx.query("BEGIN");
@@ -30,10 +30,7 @@ export async function accept(data:RequestData,ip:string|undefined){
 }
 type Pending={id:string;payload:string;created_at:Date;attempts:number};
 function message(row:Pending,data:RequestData){
- const format=(value:unknown)=>String(value||"—").replace(/[\r\n\t]+/g," ").slice(0,1000);
- const service=data.service==="trip"?"Подбор путешествия":offers[data.service as Offer].title;
- const rows=[["Номер заявки",row.id],["Имя клиента",data.name],["Номер телефона",data.phone],["Тип услуги",service],["Страна",data.destination],["Даты путешествия",data.dates],["Количество ночей",data.nights],["Количество взрослых",data.adults],["Количество детей",data.children],["Возраст детей",data.ages],["Город вылета",data.city],["Бюджет",data.budget],["Предпочтительный способ связи",data.channel],["Комментарий",data.comment],["Дата и время отправки",row.created_at.toISOString()],["Источник заявки","Сайт Ermolova Travel"]];
- return "✈️ Новая заявка — Ermolova Travel\n\n"+rows.map(([label,value])=>label+": "+format(value)).join("\n");
+ return formatRequest(data)+"\n\nНомер заявки: "+row.id+"\nДата: "+row.created_at.toISOString();
 }
 export async function deliverOne(id?:string){
  const rows=await db().query<Pending>(`WITH pending AS (
